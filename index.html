@@ -126,7 +126,7 @@ header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid 
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:74%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 40px;padding:0 20px 4px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}@media(min-width:900px){.rail{grid-auto-columns:23%}}
 .ev{position:relative;height:360px;scroll-snap-align:start;overflow:hidden;background:var(--sf)}
-.ev img{width:100%;height:100%;object-fit:cover;display:block}
+.ev img{width:100%;height:100%;object-fit:cover;display:block}.ev:before{content:"";position:absolute;inset:-24px;background:var(--evbg) center/cover no-repeat;filter:blur(20px) brightness(.75)}.ev img{position:relative}.ev img.ct{object-fit:contain}
 .ev:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,11,.72),transparent 50%)}
 .ev span{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff;font:700 19px/1.15 var(--D)}
 .ev small{display:block;font:600 10px var(--D);letter-spacing:.18em;text-transform:uppercase;color:#E8C48A;margin-bottom:3px}
@@ -544,6 +544,7 @@ const SC=[['#A889B0',['Gemmayzeh Nights','Jasmine-scented evenings on the Gemmay
 ['#BDB5A8',['Byblos Stone','Sun-warmed stone by the ancient harbour.','Bergamot, sage','Vetiver, warm stone'],['حجر جبيل','حجارة دافئة بالشمس قرب المرفأ العتيق.','البرغموت، المريمية','نجيل الهند، الحجر الدافئ']]];
 const WX=['#F1E4CE','#EBC3BC','#B9C6A8','#BFD3DD','#D9B98C','#2A2826','#B3262E'];
 let gi=0,gj=0;
+function fitEv(m){try{const r=m.naturalWidth/m.naturalHeight,b=m.clientWidth/m.clientHeight;if(!r||!b)return;const q=r/b;m.classList.toggle('ct',q<0.8||q>1.2)}catch(e){}}
 function gopen(i){gi=i;gj=0;$('gal').classList.add('on');document.body.style.overflow='hidden';gdraw()}
 function gclose(){$('gal').classList.remove('on');document.body.style.overflow=''}
 function gstep(d){const a=EVG[gi];gj=(gj+d+a.length)%a.length;gdraw()}
@@ -592,7 +593,7 @@ function setLang(l){L=l;const t=T[l],h=document.documentElement;h.lang=l;h.dir=l
  $('gbox').innerHTML=box(t.gifts,['candle','rings','moon','gift','case','plus'],1);
  $('occ').innerHTML=box(t.occ,['gift','rings','pen','glass'],0);
  $('scs').innerHTML=SC.map(s=>{const x=l==='ar'?s[2]:s[1];return `<div class="sc" style="--c:${s[0]}"><div class="top"></div><div class="bd"><h3>${x[0]}</h3><p>${x[1]}</p><dl><div><dt>${t.top}</dt><dd>${x[2]}</dd></div><div><dt>${t.base}</dt><dd>${x[3]}</dd></div></dl></div></div>`}).join('');
- $('rail').innerHTML=t.evs.map((e,i)=>`<button class="ev" onclick="gopen(${i})"><img loading="lazy" decoding="async" src="${im(EVI[i])}" alt="">${EVG[i].length>1?`<b class="cnt">${EVG[i].length} ${t.ph_n}</b>`:''}<span><small>${e[0]}</small>${e[1]}</span></button>`).join('');
+ $('rail').innerHTML=t.evs.map((e,i)=>`<button class="ev" onclick="gopen(${i})" style="--evbg:url('${im(EVI[i])}')"><img loading="lazy" decoding="async" src="${im(EVI[i])}" alt="" onload="fitEv(this)">${EVG[i].length>1?`<b class="cnt">${EVG[i].length} ${t.ph_n}</b>`:''}<span><small>${e[0]}</small>${e[1]}</span></button>`).join('');
  $('ctwa').innerHTML=WAI+t.chat;$('ctwa').href=wa(l==='ar'?'مرحباً بيروت لوميير!':'Hello Beirut Lumière!');$('gwa').innerHTML=WAI+t.ask_b;
  $('steps').innerHTML=t.steps.map((s,i)=>`<div class="st"><b>0${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
  $('evwa').innerHTML=WAI+t.ev_c;$('evwa').href=wa(t.msg_e);$('fab').innerHTML=WAI;$('cwa').innerHTML=WAI;$('fwa').innerHTML=WAI;$('fab').href=wa(l==='ar'?'مرحباً بيروت لوميير!':'Hello Beirut Lumière!');
