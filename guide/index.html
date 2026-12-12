@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard guide · Beirut Lumière</title>
+<link rel="icon" type="image/png" href="/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Quicksand:wght@500;600;700&family=Tajawal:wght@500;700&display=swap">
+<style>
+:root{--ink:#111;--mu:#5d5a54;--bg:#F4F1EA;--card:#fff;--line:#E3DED3;--gold:#B8860B;--D:'League Spartan',Arial,sans-serif;--B:'Quicksand',Arial,sans-serif}
+:root[lang=ar]{--D:'Tajawal',Tahoma,sans-serif;--B:'Tajawal',Tahoma,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--B);font-weight:600;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#111;color:#F1EFE7}
+header img{width:40px;height:40px;border-radius:50%;background:#fff}
+header .t{font:700 18px/1.1 var(--D)}
+header .t small{display:block;font:600 13px var(--B);color:#bdb6a8;margin-top:2px}
+.lang{margin-inline-start:auto;display:flex;border:1px solid #444;border-radius:10px;overflow:hidden}
+.lang button{background:transparent;color:#ddd;border:0;padding:9px 14px;font:700 15px var(--B);cursor:pointer}
+.lang button.on{background:#F1EFE7;color:#111}
+.lang button:last-child{font-family:'Tajawal',sans-serif}
+.bar{height:6px;background:#ddd6c8}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+main{flex:1;display:flex;flex-direction:column;max-width:1200px;width:100%;margin:0 auto;padding:16px 16px 0;min-height:0}
+.step{display:none;flex:1;min-height:0}
+.step.on{display:flex;flex-direction:column;gap:16px}
+.shot{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.shot img{max-width:100%;max-height:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(0,0,0,.45);background:#fff}
+.txt .num{display:inline-block;font:700 15px var(--B);color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+:root[lang=ar] .txt .num{letter-spacing:0}
+.txt h1{font:700 30px/1.1 var(--D);margin:0 0 10px}
+.txt p{font-size:20px;line-height:1.5;margin:0 0 10px;color:#2a2722}
+.txt b{color:#000}
+.key{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.final{align-items:center;justify-content:center;text-align:center}
+.final .ok{width:86px;height:86px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:44px;margin:10px auto 18px}
+.final ul{list-style:none;padding:0;margin:14px auto 22px;max-width:560px;text-align:start}
+.final li{font-size:20px;line-height:1.45;padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.final li span:first-child{font-size:24px}
+.go{display:inline-block;background:#111;color:#fff;text-decoration:none;font:700 19px var(--B);padding:16px 26px;border-radius:14px}
+nav{display:flex;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));max-width:1200px;width:100%;margin:0 auto}
+nav button{flex:1;height:60px;border-radius:14px;font:700 20px var(--B);cursor:pointer;border:2px solid var(--ink)}
+#prev{background:#fff;color:var(--ink);flex:0 0 34%}
+#next{background:#111;color:#fff}
+nav button:disabled{opacity:.3;cursor:default}
+.count{font:700 16px var(--B);color:var(--mu);text-align:center;padding-top:6px}
+@media(max-width:899px){
+  .shot img.l{display:none}
+  .shot img{max-height:52vh}
+}
+@media(min-width:900px){
+  .shot img.m{display:none}
+  .step.on{flex-direction:row;align-items:center;gap:40px}
+  .shot{flex:1.7}
+  .txt{flex:1;max-width:420px}
+  .txt h1{font-size:40px}
+  .txt p{font-size:22px}
+  .step.final{flex-direction:column}
+  main{padding-top:28px}
+}
+</style>
+</head>
+<body>
+<header><img src="/icon-192.png" alt=""><div class="t"><span data-t="h1"></span><small data-t="h2"></small></div>
+<div class="lang"><button id="en" class="on" onclick="setL('en')">English</button><button id="ar" onclick="setL('ar')">عربي</button></div></header>
+<div class="bar"><i id="bar"></i></div>
+<main id="main"></main>
+<div class="count" id="count"></div>
+<nav><button id="prev" onclick="go(-1)"></button><button id="next" onclick="go(1)"></button></nav>
+<script>
+const S=[
+ ['login',{en:['Sign in','Open <b>beirutlumiere.com/admin</b>.','Type your username <span class="key">beirutlumiere</span> and your password, then tap <b>Sign in</b>.'],
+           ar:['تسجيل الدخول','افتحي <b>beirutlumiere.com/admin</b>.','اكتبي اسم المستخدم <span class="key">beirutlumiere</span> وكلمة السر، ثم اضغطي <b>Sign in</b>.']}],
+ ['list',{en:['Choose a candle','All your candles are listed here.','Tap a candle to open it.'],
+          ar:['اختاري شمعة','كل الشموع موجودة هنا.','اضغطي على الشمعة لفتحها.']}],
+ ['edit',{en:['Change the details','Change the name, description, price, size or number of pieces.','When you finish, tap <b>Save changes</b>.'],
+          ar:['غيّري التفاصيل','غيّري الاسم أو الوصف أو السعر أو الحجم أو عدد القطع.','عندما تنتهين، اضغطي <b>Save changes</b>.']}],
+ ['photos',{en:['Change the photos','Tap <b>Add photos</b> to add a picture. The first photo is the main one.','Tap <span class="key">⋯</span> on a photo to replace it or remove it.'],
+            ar:['غيّري الصور','اضغطي <b>Add photos</b> لإضافة صورة. الصورة الأولى هي الصورة الرئيسية.','اضغطي <span class="key">⋯</span> على الصورة لتبديلها أو حذفها.']}],
+ ['stock',{en:['Sold out','Tap the <b>green switch</b> to turn it off. The candle will show “Sold out” on the website.','Tap it again when it is back in stock.'],
+           ar:['نفدت الكمية','اضغطي على <b>الزر الأخضر</b> لإطفائه. ستظهر الشمعة «Sold out» على الموقع.','اضغطي عليه مجدداً عندما تتوفّر من جديد.']}],
+ ['menu',{en:['More options','Tap <span class="key">⋯</span> next to a candle to hide it, make it a best seller, copy it or delete it.','Deleted something by mistake? Tap <b>Undo</b>.'],
+          ar:['خيارات أخرى','اضغطي <span class="key">⋯</span> بجانب الشمعة لإخفائها أو جعلها الأكثر مبيعاً أو نسخها أو حذفها.','حذفتِ شيئاً بالخطأ؟ اضغطي <b>Undo</b>.']}],
+ ['add',{en:['Add a new candle','Tap the <span class="key">+</span> button.','Add the photos and details, then tap <b>Save changes</b>.'],
+         ar:['أضيفي شمعة جديدة','اضغطي على زر <span class="key">+</span>.','أضيفي الصور والتفاصيل، ثم اضغطي <b>Save changes</b>.']}],
+ ['events',{en:['Events','Open <b>Events</b>.','Tap <span class="key">⋯</span> on the event you want to change.'],
+            ar:['المناسبات','افتحي <b>Events</b>.','اضغطي <span class="key">⋯</span> على المناسبة التي تريدين تغييرها.']}],
+ ['evmenu',{en:['Add event photos','Choose <b>Add photos</b> to add pictures, or <b>Edit event</b> to change the name.','Wide photos look best.'],
+            ar:['أضيفي صور المناسبة','اختاري <b>Add photos</b> لإضافة صور، أو <b>Edit event</b> لتغيير الاسم.','الصور العريضة تظهر بشكل أجمل.']}],
+ ['info',{en:['Contact info','Open <b>Contact info</b> to change your WhatsApp number, Instagram or address.','Then tap <b>Save changes</b>.'],
+          ar:['معلومات التواصل','افتحي <b>Contact info</b> لتغيير رقم الواتساب أو الإنستغرام أو العنوان.','ثم اضغطي <b>Save changes</b>.']}]
+];
+const T={en:{h1:'Dashboard guide',h2:'Beirut Lumière',step:(a,b)=>`Step ${a} of ${b}`,prev:'← Back',next:'Next →',done:'Start again',
+  fin:'That’s it!',f1:'Every change shows on your website right away.',f2:'Orders come straight to your WhatsApp.',f3:'Need help? Message us on WhatsApp anytime.',open:'Open the dashboard'},
+ ar:{h1:'دليل لوحة التحكم',h2:'بيروت لوميير',step:(a,b)=>`الخطوة ${a} من ${b}`,prev:'→ رجوع',next:'التالي ←',done:'من البداية',
+  fin:'هذا كل شيء!',f1:'كل تغيير يظهر على موقعك فوراً.',f2:'الطلبات تصلك مباشرة على الواتساب.',f3:'تحتاجين مساعدة؟ راسلينا على الواتساب في أي وقت.',open:'افتحي لوحة التحكم'}};
+let L='en',i=0;const N=S.length+1;
+function render(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ document.getElementById('en').classList.toggle('on',L==='en');document.getElementById('ar').classList.toggle('on',L==='ar');
+ document.getElementById('main').innerHTML=S.map(([k,c],n)=>{const x=c[L];return `<section class="step${n===i?' on':''}"><div class="shot"><img class="m" src="m_${k}.jpg" alt=""><img class="l" src="l_${k}.jpg" alt=""></div><div class="txt"><span class="num">${t.step(n+1,S.length)}</span><h1>${x[0]}</h1>${x.slice(1).map(p=>`<p>${p}</p>`).join('')}</div></section>`}).join('')+
+ `<section class="step final${i===S.length?' on':''}"><div><div class="ok">✓</div><div class="txt" style="max-width:none"><h1>${t.fin}</h1></div><ul><li><span>⚡</span><span>${t.f1}</span></li><li><span>💬</span><span>${t.f2}</span></li><li><span>🙋</span><span>${t.f3}</span></li></ul><a class="go" href="/admin/">${t.open}</a></div></section>`;
+ document.getElementById('bar').style.width=((i+1)/N*100)+'%';
+ document.getElementById('count').textContent=i<S.length?t.step(i+1,S.length):'';
+ const p=document.getElementById('prev'),n=document.getElementById('next');p.textContent=t.prev;p.disabled=i===0;n.textContent=i===S.length?t.done:t.next;
+ try{localStorage.setItem('blg-lang',L)}catch(e){}}
+function go(d){if(i===S.length&&d>0){i=0}else{i=Math.max(0,Math.min(S.length,i+d))}render();window.scrollTo(0,0)}
+function setL(l){L=l;render()}
+document.addEventListener('keydown',e=>{const r=L==='ar';if(e.key==='ArrowRight')go(r?-1:1);if(e.key==='ArrowLeft')go(r?1:-1)});
+let x0=null;document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){const fwd=dx<0;go((fwd!==(L==='ar'))?1:-1)}},{passive:true});
+try{const s=localStorage.getItem('blg-lang');if(s==='ar')L='ar'}catch(e){}
+S.forEach(([k])=>{[`m_${k}.jpg`,`l_${k}.jpg`].forEach(f=>{const im=new Image();im.src=f})});
+render();
+</script>
+</body>
+</html>
