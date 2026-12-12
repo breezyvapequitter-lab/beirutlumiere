@@ -229,7 +229,8 @@ footer{border-top:1px solid var(--ln);padding:26px 0 96px;font-size:13px;color:v
 .gt a .ic{width:34px;height:34px;border-radius:50%;background:#F1EFE7;display:grid;place-items:center}.gt a .ic svg{width:18px;height:18px}
 .gt a h3{font-size:.84rem;line-height:1.2;letter-spacing:0}
 .gt a:last-child{background:transparent;color:#F1EFE7;border:1px dashed rgba(241,239,231,.4)}.gt a:last-child .ic{background:rgba(241,239,231,.12)}.gt a:last-child .ic svg{stroke:#F1EFE7}
-@media(min-width:900px){.gt{grid-template-columns:repeat(6,1fr)}}
+.gt a .gd{display:none}
+@media(min-width:900px){.gt{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gt a{aspect-ratio:auto;display:grid;align-content:start;grid-template-columns:34px 1fr;column-gap:14px;row-gap:4px;align-items:start;text-align:start;padding:18px 20px}.gt a .ic{grid-row:1;align-self:center}.gt a h3{font-size:.95rem;align-self:center}.gt a .gd{grid-column:2}.gt a:last-child .ic{background:transparent}.blk2{display:inline-block;margin-right:16px}.blk2+p{display:inline-block}.gt a .gd{display:block;font-size:.8rem;line-height:1.45;color:#77736B;margin:0}.gt a:last-child .gd{color:rgba(241,239,231,.7)}}
 .sbox{border:1px solid rgba(241,239,231,.22)}
 .stabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(241,239,231,.18)}.stabs::-webkit-scrollbar{display:none}
 .stabs button{flex:1 0 auto;padding:15px 14px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;font:600 .9rem/1 var(--D);color:rgba(241,239,231,.5);white-space:nowrap}
@@ -561,7 +562,7 @@ function scent(){const t=T[L];$('hst').innerHTML=SC.map((x,i)=>`<button class="$
 function home(){const t=T[L];
  $('hcar').innerHTML=P.filter(p=>p[2]==='best').map(hcard).join('')+`<a class="hc more" href="#/candles"><b>${t.more_t}</b><span>${t.more_s2}</span><span class="btn ink" style="margin-top:6px">${t.see_all}</span></a>`;
  $('hcwa').innerHTML=WAI+t.order;$('hcwa').href=wa(L==='ar'?'مرحباً بيروت لوميير! أودّ طلب بعض الشموع.':"Hello Beirut Lumière! I'd like to order some candles.");
- const icn=['candle','rings','moon','gift','case','plus'];$('hgt').innerHTML=t.gifts.map((g,i)=>`<a href="${wa(t.msg_g(g[0]))}" target="_blank" rel="noopener"><span class="ic">${ic(I[icn[i]])}</span><h3>${g[0]}</h3></a>`).join('');
+ const icn=['candle','rings','moon','gift','case','plus'];$('hgt').innerHTML=t.gifts.map((g,i)=>`<a href="${wa(t.msg_g(g[0]))}" target="_blank" rel="noopener"><span class="ic">${ic(I[icn[i]])}</span><h3>${g[0]}</h3><p class="gd">${g[1]||''}</p></a>`).join('');
  scent();
  $('hrail').innerHTML=$('rail').innerHTML;$('hocc').innerHTML=$('occ').innerHTML;$('hsteps').innerHTML=$('steps').innerHTML;
  $('hewa').innerHTML=WAI+t.ev_c;$('hewa').href=wa(t.msg_e);$('ycwa').innerHTML=WAI+t.yc_c;$('ycwa').href=wa(L==='ar'?'مرحباً بيروت لوميير!':'Hello Beirut Lumière!');}
