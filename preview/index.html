@@ -352,6 +352,8 @@ function editP(id){const p=id?getP(id):null;D=p?clone(p):{id:uid('p'),photos:[],
   <div class="g2" style="grid-template-columns:1fr 1fr 1fr"><div class="fg"><label class="lbl">Price ($)</label><input class="inp" id="dPr" inputmode="decimal" value="${esc(D.price)}" placeholder="Empty = On request"></div>
   <div class="fg"><label class="lbl">Size</label><input class="inp" id="dSz" value="${esc(D.size)}" placeholder="e.g. 30 cm"></div>
   <div class="fg"><label class="lbl">Pieces</label><input class="inp" id="dPc" value="${esc(D.pcs)}" placeholder="e.g. 6"></div></div>
+  <div class="g2"><div class="fg"><label class="lbl">Base size</label><input class="inp" id="dBs" value="${esc((D.base||{}).size||'')}" placeholder="e.g. 10 cm"></div>
+  <div class="fg"><label class="lbl">Base</label><select class="sel" id="dBi" style="width:100%">${[['','No base'],['yes','Included'],['no','Not included']].map(([k,l])=>`<option value="${k}" ${((D.base||{}).inc||'')==k?'selected':''}>${l}</option>`).join('')}</select></div></div>
   <div class="sec">On the website</div>
   <div class="toggles">
    <label><div><b>In stock</b><small>Turn off to show "Sold out"</small></div><span class="sw"><input type="checkbox" id="dIn" ${D.out?'':'checked'}><span></span></span></label>
@@ -366,7 +368,7 @@ function saveP(){const v=id=>$(id).value.trim();
  if(!D.photos.length)return toast('Add at least one photo');
  if(upl)return toast('Wait for the photos to finish uploading');
  const pr=v('dPr').replace(/[^0-9.]/g,'');
- Object.assign(D,{name:{en:v('dNen'),ar:v('dNar')},desc:{en:v('dDen'),ar:v('dDar')},cat:$('dCat').value,price:pr,size:v('dSz'),pcs:v('dPc'),out:!$('dIn').checked,best:$('dBest').checked,hidden:!$('dShow').checked});
+ Object.assign(D,{name:{en:v('dNen'),ar:v('dNar')},desc:{en:v('dDen'),ar:v('dDar')},cat:$('dCat').value,price:pr,size:v('dSz'),pcs:v('dPc'),base:{size:v('dBs'),inc:$('dBi').value},out:!$('dIn').checked,best:$('dBest').checked,hidden:!$('dShow').checked});
  const isNew=D._new;delete D._new;
  if(isNew)C.products.unshift(D);else C.products[C.products.findIndex(p=>p.id==D.id)]=D;
  persist();dirty=false;closePanel(true);render();toast(isNew?'Candle added':'Changes saved')}
