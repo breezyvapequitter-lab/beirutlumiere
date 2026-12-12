@@ -328,7 +328,7 @@ header.open .mm{display:flex}.mm a{padding:14px 22px;font:500 16px var(--D);lett
 .gtop div{flex:1;min-width:0}.gtop small{display:block;font:600 10px var(--D);letter-spacing:.18em;text-transform:uppercase;color:#E8C48A}
 .gtop b{font:700 20px var(--D)}.gtop .gx{width:42px;height:42px;border:1px solid #444;display:grid;place-items:center;flex:none}
 .gimg{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 10px}
-.gimg img{max-width:100%;max-height:100%;object-fit:contain}
+.gimg{overflow:hidden;isolation:isolate}.gimg:before{content:'';position:absolute;inset:-40px;background:var(--gbg) center/cover no-repeat;filter:blur(34px) brightness(.45);z-index:-1}.gimg img{position:relative;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}@media(max-width:899px){.gimg{padding:0}.gimg img{height:auto;max-height:100%}}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:#F1EFE7;color:#0B0B0B;display:grid;place-items:center}
 .gnav.p{inset-inline-start:10px}.gnav.n{inset-inline-end:10px}.gnav svg,.gtop .gx svg{width:20px;height:20px}
 :root[dir=rtl] .gnav svg{transform:scaleX(-1)}
@@ -544,9 +544,9 @@ let gi=0,gj=0;
 function gopen(i){gi=i;gj=0;$('gal').classList.add('on');document.body.style.overflow='hidden';gdraw()}
 function gclose(){$('gal').classList.remove('on');document.body.style.overflow=''}
 function gstep(d){const a=EVG[gi];gj=(gj+d+a.length)%a.length;gdraw()}
-function gdraw(){const t=T[L],e=t.evs[gi],a=EVG[gi];$('gk').textContent=e[0];$('gt').textContent=e[1];$('gi').src=im(a[gj]);$('gc').textContent=(gj+1)+' / '+a.length;
+function gdraw(){const t=T[L],e=t.evs[gi],a=EVG[gi];$('gk').textContent=e[0];$('gt').textContent=e[1];$('gi').src=im(a[gj]);document.querySelector('.gimg').style.setProperty('--gbg','url("'+im(a[gj])+'")');$('gc').textContent=(gj+1)+' / '+a.length;
  $('gth').innerHTML=a.map((x,k)=>`<button class="${k===gj?'on':''}" onclick="gj=${k};gdraw()"><img src="${im(x)}" alt=""></button>`).join('');
- document.querySelectorAll('.gnav').forEach(b=>b.style.display=a.length>1?'grid':'none');$('gwa').href=wa(t.ask_e(e[1]))}
+ document.querySelectorAll('.gnav').forEach(b=>b.style.display=a.length>1?'grid':'none');$('gth').style.display=a.length>1?'flex':'none';$('gwa').href=wa(t.ask_e(e[1]))}
 document.addEventListener('keydown',e=>{if(!$('gal').classList.contains('on'))return;if(e.key==='Escape')gclose();if(e.key==='ArrowRight')gstep(1);if(e.key==='ArrowLeft')gstep(-1)});
 function cpy(){const done=()=>{$('cpy').textContent=T[L].cpd;setTimeout(()=>$('cpy').textContent=T[L].cpy,1600)};try{navigator.clipboard.writeText('+'+WA).then(done,done)}catch(e){done()}}
 let EVI=['ev-pearl-ever','ev-lemon','ev-italian','ev-pearl-sea','ev-bunny','ev-fairy','ev-silver-bloom','ev-midnight-palms','ev-peony','arch','black-forest','cranberry'];
