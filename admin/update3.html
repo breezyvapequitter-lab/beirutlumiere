@@ -8,6 +8,7 @@ button,a.b{display:block;width:100%;border:0;border-radius:18px;padding:18px;fon
 #m{margin-top:14px;font-weight:700;text-align:center}</style></head><body><div class="c">
 <img class="l" src="/apple-touch-icon.png"><h1>Samar's changes</h1>
 <ul>
+<li>🕯️ Add <b>Taper Candles</b> (all occasions): 1 m – $28 · 80 cm – $26 · 60 cm – $24, metal base rental $3 each</li>
 <li>🌲 Add <b>Pine Cone</b> candles: 18 × 18 cm – $44 · 18 × 14 cm – $30</li>
 </ul>
 <button id="go">Update the website</button><div id="m"></div></div>
@@ -20,6 +21,13 @@ document.getElementById('go').onclick=async e=>{e.target.disabled=true;m.style.c
   if(!session){m.innerHTML='Please open <a href="/admin/">beirutlumiere.com/admin</a>, type the code, then come back to this page.';e.target.disabled=false;return}
   const {data,error}=await sb.from('site_content').select('data').eq('shop',SHOP).single();if(error)throw error;
   const d=data.data;
+  const TP=['https://beirutlumiere.com/np/tapers-1.jpg','https://beirutlumiere.com/np/tapers-2.jpg','https://beirutlumiere.com/np/tapers-3.jpg'];
+  for(const [id,en,ar,pr] of [['taper-100','1 m','1 متر','28'],['taper-80','80 cm','80 سم','26'],['taper-60','60 cm','60 سم','24']]){
+   const p={id,cat:'creative',best:false,tag:'',out:false,hidden:false,pcs:'',price:pr,size:en+' · Ø 3.45 cm',photos:TP,
+    name:{en:'Taper Candle '+en,ar:'شمعة طويلة '+ar},
+    desc:{en:'Tall taper candle, '+en+' high and 3.45 cm wide, made in any colour you like. Metal base available for rent at $3 each.',
+          ar:'شمعة طويلة بارتفاع '+ar+' وقطر 3.45 سم، بأي لون تختاره. القاعدة المعدنية متوفرة للإيجار بـ 3$ للقطعة.'}};
+   const i=d.products.findIndex(x=>x.id===id);if(i>=0)d.products[i]=p;else d.products.push(p)}
   for(const [id,sz,pr] of [['pinecone-18x18','18 × 18 cm','44'],['pinecone-18x14','18 × 14 cm','30']]){
    const p={id,cat:'xmas',best:false,tag:'',out:false,hidden:false,pcs:'',price:pr,size:sz,photos:['https://beirutlumiere.com/np/pinecone-1.jpg'],
     name:{en:'Pine Cone Candle '+sz,ar:'شمعة كوز الصنوبر '+sz.replace('cm','سم')},
