@@ -481,4 +481,4 @@ addEventListener('beforeunload',e=>{if(pend||dirty||upl){e.preventDefault();e.re
  if(isSet){const {data:{session}}=await sb.auth.getSession();if(session)return showAuth('set')}
  if(/error_description=/.test(h)){showAuth('login');$('lerr').textContent='This link has expired. Ask for a new one or use "Forgot password?".';history.replaceState(null,'',location.pathname);return}
  start()})();
-</script></body></html>
+</script><a id="toSimple" href="../" style="position:fixed;top:12px;right:12px;z-index:9999;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6dccd;border-radius:99px;padding:5px 10px 5px 6px;font:700 13px -apple-system,Segoe UI,Roboto,sans-serif;color:#6f675e;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08)"><span style="width:34px;height:20px;border-radius:20px;background:#B8893B;position:relative;display:inline-block"><i style="position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff"></i></span>Simple</a></body></html>
