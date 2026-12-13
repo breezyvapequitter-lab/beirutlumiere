@@ -147,7 +147,7 @@ textarea.in{min-height:96px;font-size:19px;resize:vertical}
   <h2>One-time setup</h2>
   <p class="hint">Log in once with Samar's username and password. After this, the code works on every phone.</p>
   <label class="l">Username</label><input class="in" id="lu" autocomplete="username" autocapitalize="none">
-  <label class="l">Password</label><input class="in" id="lp" type="password" autocomplete="current-password">
+  <label class="l">Password</label><div style="position:relative"><input class="in" id="lp" type="password" autocomplete="current-password" style="padding-inline-end:64px"><button type="button" onclick="const i=$('lp');i.type=i.type==='password'?'text':'password'" style="position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);font-size:24px">👁</button></div>
   <button class="btn dark" style="margin-top:22px" id="lb">Turn on the code</button>
   <div class="err" id="serr"></div>
  </div>
@@ -409,19 +409,27 @@ async function enter(){
  if(!DEMO)fetchC().then(x=>{C=x;render()}).catch(()=>{})}
 function showAuth(){$('app').hidden=true;$('auth').hidden=false;code='';dots();$('pdots').classList.remove('ok')}
 /* one-time setup: beirutlumiere.com/admin/#setup */
+async function turnOn(em){
+ const {data:adm}=await sb.from('shop_admins').select('shop').eq('shop',SHOP);if(!adm||!adm.length)throw new Error('This account has no access to Beirut Lumière');
+ const r=await sb.auth.updateUser({password:derive('2330')});if(r.error&&!/same|different from the old/i.test(r.error.message))throw r.error;
+ const c=await fetchC();c.pinUser=em;const u=await sb.from('site_content').update({data:c}).eq('shop',SHOP);if(u.error)throw u.error;
+ $('setup').innerHTML='<h2>Done ✓</h2><p class="hint" style="font-size:20px">The code 2330 now works on every phone.</p><button class="btn go" style="margin-top:18px" onclick="location.replace(location.pathname)">Open the dashboard</button>'}
 $('lb').onclick=async()=>{const b=$('lb');b.disabled=true;$('serr').textContent='';
- try{const em=u2e($('lu').value);const {error}=await sb.auth.signInWithPassword({email:em,password:$('lp').value});if(error)throw new Error('Wrong username or password');
-  const {data:adm}=await sb.from('shop_admins').select('shop').eq('shop',SHOP);if(!adm||!adm.length)throw new Error('This account has no access');
-  const r=await sb.auth.updateUser({password:derive('2330')});if(r.error)throw r.error;
-  const c=await fetchC();c.pinUser=em;const u=await sb.from('site_content').update({data:c}).eq('shop',SHOP);if(u.error)throw u.error;
-  $('setup').innerHTML='<h2>Done ✓</h2><p class="hint" style="font-size:20px">The code now works on every phone.<br>Open beirutlumiere.com/admin and type the code.</p><button class="btn go" style="margin-top:18px" onclick="location.replace(location.pathname)">Open the dashboard</button>'}
+ try{const {data:{session}}=await sb.auth.getSession();
+  if(session&&!$('lp').value){await turnOn(session.user.email)}
+  else{const em=u2e($('lu').value);const {error}=await sb.auth.signInWithPassword({email:em,password:$('lp').value});
+   if(error)throw new Error(/invalid/i.test(error.message)?'Wrong username or password (checked: '+e2u(em)+')':error.message);await turnOn(em)}}
  catch(e){$('serr').textContent=e.message||'Something went wrong'}b.disabled=false};
+const e2u=e=>(e||'').replace(/@golivelebanon\.site$/,'');
+async function setupInit(){const {data:{session}}=await sb.auth.getSession();
+ if(session){$('lu').value=e2u(session.user.email);$('lu').disabled=true;$('lp').parentNode.previousElementSibling.hidden=true;$('lp').parentNode.hidden=true;
+  $('setup').querySelector('.hint').textContent='You are already logged in as '+e2u(session.user.email)+'. Just tap the button.'}}
 async function logout(){try{sessionStorage.removeItem('bl-in')}catch(e){}if(sb)await sb.auth.signOut();location.reload()}
 addEventListener('beforeunload',e=>{if(upl||busy){e.preventDefault();e.returnValue=''}});
 (async()=>{applyLang();
  if(/type=(invite|recovery)/.test(location.hash+location.search)){location.replace('full/'+location.search+location.hash);return}
  if(!DEMO)sb=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
- if(location.hash==='#setup'){$('auth').hidden=false;document.querySelector('.pin').hidden=true;$('setup').hidden=false;return}
+ if(location.hash==='#setup'){$('auth').hidden=false;document.querySelector('.pin').hidden=true;$('setup').hidden=false;setupInit();return}
  let inn=false;try{inn=sessionStorage.getItem('bl-in')==='1'}catch(e){}
  if(inn)return enter();
  showAuth();if(Date.now()<lockUntil)lockMsg();
