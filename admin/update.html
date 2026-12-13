@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Update the website</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{margin:0;background:#FBF7F1;font:18px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;color:#1d1a17;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.c{background:#fff;border:1px solid #e9e0d3;border-radius:26px;padding:24px 18px;max-width:440px;width:100%}
+img.l{width:72px;height:72px;border-radius:50%;display:block;margin:0 auto}h1{font-size:25px;margin:10px 0 14px;text-align:center}
+ul{margin:0;padding-inline-start:22px}li{margin:7px 0;font-size:17px}
+button,a.b{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-family:inherit;font-weight:700;font-size:21px;background:#1F8A4C;color:#fff;margin-top:18px;text-decoration:none;text-align:center;box-sizing:border-box}
+#m{margin-top:14px;font-weight:700;text-align:center}</style></head><body><div class="c">
+<img class="l" src="/apple-touch-icon.png"><h1>Christmas update</h1>
+<ul>
+<li>➕ Add <b>Grape Candle</b> – $38</li>
+<li>➕ Add <b>3D Reindeer Candle</b> – $70</li>
+<li>✏️ Rename Centerpiece to <b>Blanket Candles</b></li>
+<li>🖼️ New photo for the <b>Tree Candles</b></li>
+<li>🎄 Put everything under <b>Christmas</b></li>
+<li>🙈 Hide Fantasy Land (×2) and Tulip Candles (hidden only, not deleted)</li>
+</ul>
+<button id="go">Update the website</button><div id="m"></div></div>
+<script>
+const SUPA={"url": "https://zvzopolwlbwpgnhodbhy.supabase.co", "key": "sb_publishable_a7vubSCDbgmQuPRnV8fkPg_207EUMKt"},SHOP='beirutlumiere',NEW=[{"id": "grape-candle", "cat": "xmas", "best": false, "tag": "", "out": false, "hidden": false, "name": {"en": "Grape Candle", "ar": "شمعة العنب"}, "desc": {"en": "Elegant grape candle base with a 60 cm candle. Colours are fully customizable to match your décor.", "ar": "قاعدة أنيقة على شكل عنب مع شمعة بطول 60 سم. الألوان قابلة للتخصيص بالكامل لتناسب ديكورك."}, "price": "38", "size": "Candle 60 cm", "pcs": "", "base": {"size": "", "inc": ""}, "photos": ["https://beirutlumiere.com/np/grape-1.jpg", "https://beirutlumiere.com/np/grape-2.jpg"]}, {"id": "reindeer-3d", "cat": "xmas", "best": false, "tag": "", "out": false, "hidden": false, "name": {"en": "3D Reindeer Candle", "ar": "شمعة الرنّة ثلاثية الأبعاد"}, "desc": {"en": "Ivory pillar candle with a sculpted 3D reindeer, 30 cm tall and 10 cm wide.", "ar": "شمعة عاجية مع رنّة منحوتة ثلاثية الأبعاد، بارتفاع 30 سم وعرض 10 سم."}, "price": "70", "size": "30 × 10 cm", "pcs": "", "base": {"size": "", "inc": ""}, "photos": ["https://beirutlumiere.com/np/deer-1.jpg"]}],EDIT={"centerpiece-9": {"name": {"en": "Blanket Candles", "ar": "شموع البلانكيت"}, "cat": "xmas", "size": "Base 40 cm", "pcs": "9 candles (60 cm)", "base": {"size": "", "inc": ""}}, "christmas-collection": {"size": "Ball 12–15 cm, candle 60 cm"}, "chandelier-wavy": {"cat": "xmas"}, "tree-candle-30": {"photos": ["https://beirutlumiere.com/np/trees-2.jpg", "https://beirutlumiere.com/np/trees-1.jpg"], "desc": {"en": "Sculpted Christmas tree candle, 30 cm tall. Available in brown, cream and green.", "ar": "شمعة على شكل شجرة الميلاد بطول 30 سم. متوفرة بالبني والكريمي والأخضر."}}, "tree-candle-25": {"photos": ["https://beirutlumiere.com/np/trees-2.jpg", "https://beirutlumiere.com/np/trees-1.jpg"], "desc": {"en": "Sculpted Christmas tree candle, 25 cm tall. Available in brown, cream and green.", "ar": "شمعة على شكل شجرة الميلاد بطول 25 سم. متوفرة بالبني والكريمي والأخضر."}}},HIDE=["fantasy-twisted", "fantasy-straight", "tulip"];
+const sb=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true}});
+const m=document.getElementById('m');
+document.getElementById('go').onclick=async e=>{e.target.disabled=true;m.style.color='';m.textContent='Updating…';
+ try{const {data:{session}}=await sb.auth.getSession();
+  if(!session){m.innerHTML='Please open <a href="/admin/">beirutlumiere.com/admin</a>, type the code, then come back to this page.';e.target.disabled=false;return}
+  const {data,error}=await sb.from('site_content').select('data').eq('shop',SHOP).single();if(error)throw error;
+  const d=data.data;d.products=d.products||[];
+  for(const p of d.products){if(EDIT[p.id])Object.assign(p,EDIT[p.id]);if(HIDE.includes(p.id))p.hidden=true}
+  const at=d.products.findIndex(p=>p.id==='tree-candle-25')+1;
+  const add=NEW.filter(n=>!d.products.some(p=>p.id===n.id));d.products.splice(at||d.products.length,0,...add);
+  const u=await sb.from('site_content').update({data:d}).eq('shop',SHOP);if(u.error)throw u.error;
+  m.style.color='#1F8A4C';m.innerHTML='Done ✓ The website is updated.<a class="b" href="/#candles">See the website</a>'}
+ catch(err){console.error(err);m.style.color='#C0392B';m.textContent='Not updated: '+(err.message||err);e.target.disabled=false}};
+</script></body></html>
