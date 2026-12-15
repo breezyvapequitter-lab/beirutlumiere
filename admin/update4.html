@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Samar changes</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{margin:0;background:#FBF7F1;font:18px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;color:#1d1a17;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.c{background:#fff;border:1px solid #e9e0d3;border-radius:26px;padding:24px 18px;max-width:440px;width:100%}
+img.l{width:72px;height:72px;border-radius:50%;display:block;margin:0 auto}h1{font-size:25px;margin:10px 0 14px;text-align:center}
+ul{margin:0;padding-inline-start:22px}li{margin:7px 0;font-size:17px}
+button,a.b{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-family:inherit;font-weight:700;font-size:21px;background:#1F8A4C;color:#fff;margin-top:18px;text-decoration:none;text-align:center;box-sizing:border-box}
+#m{margin-top:14px;font-weight:700;text-align:center}</style></head><body><div class="c">
+<img class="l" src="/apple-touch-icon.png"><h1>New candles</h1>
+<ul>
+<li>🕯️ Add <b>Golden Accent Pillar Candles</b>: 60 cm – $78 · 40 cm – $58 · 30 cm – $48 · 20 cm – $36</li>
+<li>🐴 Add the <b>Horse Head Candle</b>: 30 cm – $110</li>
+</ul>
+<button id="go">Update the website</button><div id="m"></div></div>
+<script>
+const SUPA={"url": "https://zvzopolwlbwpgnhodbhy.supabase.co", "key": "sb_publishable_a7vubSCDbgmQuPRnV8fkPg_207EUMKt"},SHOP='beirutlumiere';
+const sb=supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true}});
+const m=document.getElementById('m');
+const NEW=[{id:'horse-head',cat:'creative',best:false,tag:'',out:false,hidden:false,pcs:'',price:'110',size:'30 cm · 15 × 10 cm',
+  base:{size:'',inc:''},photos:['https://beirutlumiere.com/np/horse-1.jpg'],
+  name:{en:'Horse Head Candle',ar:'شمعة رأس الحصان'},
+  desc:{en:'Sculpted horse head candle with a tassel, 30 cm tall and 15 × 10 cm wide (1.9 kg). Shown in ivory and brown.',
+        ar:'شمعة منحوتة على شكل رأس حصان مع شرّابة، بارتفاع 30 سم وعرض 15 × 10 سم (1.9 كغ). معروضة باللون العاجي والبني.'}}];
+for(const [h,pr] of [['60','78'],['40','58'],['30','48'],['20','36']])NEW.push({id:'pillar-gold-'+h,cat:'creative',best:false,tag:'',out:false,hidden:false,pcs:'',price:pr,size:h+' cm · Ø 8 cm',
+  base:{size:'',inc:''},photos:['https://beirutlumiere.com/np/pillar-1.jpg'],
+  name:{en:'Golden Accent Pillar Candle '+h+' cm',ar:'شمعة عمودية بلمسات ذهبية '+h+' سم'},
+  desc:{en:'Pillar candle with golden accents, '+h+' cm tall and 8 cm wide. Shown in black and caramel.',
+        ar:'شمعة عمودية بلمسات ذهبية، بارتفاع '+h+' سم وقطر 8 سم. معروضة باللون الأسود والكراميل.'}});
+document.getElementById('go').onclick=async e=>{e.target.disabled=true;m.style.color='';m.textContent='Updating…';
+ try{const {data:{session}}=await sb.auth.getSession();
+  if(!session){m.innerHTML='Please open <a href="/admin/">beirutlumiere.com/admin</a>, type the code, then come back to this page.';e.target.disabled=false;return}
+  const {data,error}=await sb.from('site_content').select('data').eq('shop',SHOP).single();if(error)throw error;
+  const d=data.data;d.products=d.products||[];
+  for(const p of NEW.slice().reverse()){const i=d.products.findIndex(x=>x.id===p.id);if(i>=0)d.products[i]=p;else d.products.unshift(p)}
+  const u=await sb.from('site_content').update({data:d}).eq('shop',SHOP);if(u.error)throw u.error;
+  m.style.color='#1F8A4C';m.innerHTML='Done ✓ The website is updated.<a class="b" href="/#/candles">See the website</a>'}
+ catch(err){console.error(err);m.style.color='#C0392B';m.textContent='Not updated: '+(err.message||err);e.target.disabled=false}};
+</script></body></html>
